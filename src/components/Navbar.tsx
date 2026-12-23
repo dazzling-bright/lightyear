@@ -3,7 +3,6 @@ import {
   Box,
   Flex,
   HStack,
-  Text,
   Button,
   IconButton,
   Drawer,
@@ -20,23 +19,17 @@ import {
   useColorMode,
   useColorModeValue,
   Image,
+  Text,
 } from "@chakra-ui/react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import ColorModeToggle from "./ColorModeToggle";
 
-// Services list for dropdown (no categories, just flat list)
 const SERVICES_DROPDOWN = [
   { label: "Project Studies", href: "/services#project-studies" },
   { label: "Feasibility Study", href: "/services#feasibility-study" },
   { label: "Design Review", href: "/services#design-review" },
-  {
-    label: "Structural Engineering Drawing",
-    href: "/services#structural-engineering",
-  },
-  {
-    label: "Mechanical and Electrical Design",
-    href: "/services#mechanical-electrical",
-  },
+  { label: "Structural Engineering Drawing", href: "/services#structural-engineering" },
+  { label: "Mechanical & Electrical Design", href: "/services#mechanical-electrical" },
   { label: "Civil Engineering Design", href: "/services#civil-engineering" },
   { label: "Complete Working Drawing", href: "/services#working-drawing" },
   { label: "Residency / Supervision", href: "/services#supervision" },
@@ -44,77 +37,30 @@ const SERVICES_DROPDOWN = [
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Who We Are", href: "/who-we-are" },
+  { label: "About", href: "/who-we-are" },
   { label: "Services", href: "/services", hasDropdown: true },
-  { label: "Projects", href: "/project-studies" },
-  { label: "Calculators", href: "/calculators" },
+  { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/experience" },
   { label: "Contact", href: "/contact" },
 ];
 
 const HamburgerIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-    <line
-      x1="2"
-      y1="4"
-      x2="18"
-      y2="4"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
-    <line
-      x1="2"
-      y1="10"
-      x2="18"
-      y2="10"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
-    <line
-      x1="2"
-      y1="16"
-      x2="18"
-      y2="16"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
+    <line x1="2" y1="4" x2="18" y2="4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="2" y1="10" x2="18" y2="10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="2" y1="16" x2="18" y2="16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
   </svg>
 );
 
 const XIcon = () => (
   <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-    <line
-      x1="4"
-      y1="4"
-      x2="16"
-      y2="16"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
-    <line
-      x1="16"
-      y1="4"
-      x2="4"
-      y2="16"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    />
+    <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
   </svg>
 );
 
 const ChevronDown = () => (
-  <svg
-    width="11"
-    height="11"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-  >
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
     <polyline points="6 9 12 15 18 9" />
   </svg>
 );
@@ -127,26 +73,22 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const location = useLocation();
-  const navigate = useNavigate();
   const { colorMode } = useColorMode();
   const isDark = colorMode === "dark";
 
-  // Dynamic navbar background based on scroll and color mode
   const navBg = useColorModeValue(
     scrolled ? "rgba(255,255,255,0.98)" : "rgba(255,255,255,0.95)",
-    scrolled ? "rgba(8,12,20,0.97)" : "rgba(8,12,20,0.88)",
+    scrolled ? "rgba(11,36,71,0.97)" : "transparent",
   );
-
   const borderColor = useColorModeValue(
-    scrolled ? "#E2E8F0" : "rgba(200,150,62,0.15)",
-    scrolled ? "#1E2E4A" : "rgba(200,150,62,0.12)",
+    scrolled ? "#E2E8F0" : "transparent",
+    scrolled ? "#1a3a6b" : "transparent",
   );
-
-  const linkColor = useColorModeValue("#374151", "#8899AA");
+  const linkColor = useColorModeValue("#374151", "#b8d0e8");
   const linkHoverColor = useColorModeValue("#111827", "#EEF2F7");
-  const menuBg = useColorModeValue("white", "#0F1929");
-  const menuBorder = useColorModeValue("#E2E8F0", "#1E2E4A");
-  const menuItemText = useColorModeValue("#374151", "#8899AA");
+  const menuBg = useColorModeValue("white", "#0b2447");
+  const menuBorder = useColorModeValue("#E2E8F0", "#1a3a6b");
+  const menuItemText = useColorModeValue("#374151", "#b8d0e8");
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 40);
@@ -158,21 +100,6 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
     if (href === "/") return location.pathname === "/";
     if (href === "/services") return location.pathname === "/services";
     return location.pathname.startsWith(href);
-  };
-
-  const handleServiceClick = (href: string) => {
-    navigate(href);
-    if (location.pathname === "/services") {
-      const elementId = href.split("#")[1];
-      if (elementId) {
-        setTimeout(() => {
-          const element = document.getElementById(elementId);
-          if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
-          }
-        }, 100);
-      }
-    }
   };
 
   return (
@@ -197,12 +124,6 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
         }
         transition="background 0.35s, border-color 0.35s, box-shadow 0.35s"
       >
-        <Box
-          h="2px"
-          bgGradient="linear(to-r, transparent, brand.500, transparent)"
-          opacity={0.85}
-        />
-
         <Flex
           maxW="1440px"
           mx="auto"
@@ -212,39 +133,34 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
           justify="space-between"
           gap={4}
         >
-          {/* Logo with curved edges and proper blending */}
-          <Box position="relative" height="44px" width="auto">
+          {/* Logo — always on white background so the JPEG blends cleanly */}
+          <ChakraLink as={Link} to="/" _hover={{ textDecoration: "none" }}>
             <Box
-              position="relative"
-              height="44px"
-              width="auto"
-              borderRadius="xl"
-              overflow="hidden"
-              bg={isDark ? "rgba(15,25,41,0.8)" : "white"}
-              boxShadow={
-                isDark
-                  ? "0 0 0 1px rgba(242,101,34,0.2)"
-                  : "0 1px 3px rgba(0,0,0,0.1)"
-              }
+              bg="white"
+              borderRadius="8px"
               px={2}
               py={1}
               display="inline-flex"
               alignItems="center"
-              justifyContent="center"
-              transition="all 0.3s ease"
+              boxShadow={
+                isDark
+                  ? "0 2px 8px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.08)"
+                  : "0 1px 4px rgba(0,0,0,0.1)"
+              }
+              transition="box-shadow 0.3s"
             >
               <Image
                 src="/lightyearLogo.jpeg"
-                alt="Lightyear Logo"
-                height="32px"
+                alt="Lightyear Engineering"
+                height="34px"
                 width="auto"
                 objectFit="contain"
-                style={{ borderRadius: "8px" }}
+                borderRadius="6px"
               />
             </Box>
-          </Box>
+          </ChakraLink>
 
-          {/* Desktop links */}
+          {/* Desktop nav links */}
           <HStack
             as="ul"
             listStyleType="none"
@@ -269,10 +185,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                       textTransform="uppercase"
                       whiteSpace="nowrap"
                       color={isActive(link.href) ? "brand.500" : linkColor}
-                      _hover={{
-                        color: linkHoverColor,
-                        bg: "transparent",
-                      }}
+                      _hover={{ color: linkHoverColor, bg: "transparent" }}
                       rightIcon={<ChevronDown />}
                       minW="auto"
                     >
@@ -290,15 +203,13 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                       {SERVICES_DROPDOWN.map((service) => (
                         <MenuItem
                           key={service.label}
-                          onClick={() => handleServiceClick(service.href)}
+                          as={Link}
+                          to={service.href}
                           bg="transparent"
                           fontSize="sm"
                           fontWeight="500"
                           color={menuItemText}
-                          _hover={{
-                            color: "brand.500",
-                            bg: "rgba(242,101,34,0.06)",
-                          }}
+                          _hover={{ color: "brand.500", bg: "rgba(242,101,34,0.06)" }}
                           px={4}
                           py={2.5}
                         >
@@ -319,13 +230,9 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                     letterSpacing="0.08em"
                     textTransform="uppercase"
                     whiteSpace="nowrap"
-                    borderBottom="1.5px solid transparent"
                     color={isActive(link.href) ? "brand.500" : linkColor}
                     transition="color 0.2s"
-                    _hover={{
-                      color: linkHoverColor,
-                      textDecoration: "none",
-                    }}
+                    _hover={{ color: linkHoverColor, textDecoration: "none" }}
                     position="relative"
                     sx={{
                       "&::after": {
@@ -335,10 +242,8 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                         left: "12px",
                         right: "12px",
                         height: "1.5px",
-                        background: "brand.500",
-                        transform: isActive(link.href)
-                          ? "scaleX(1)"
-                          : "scaleX(0)",
+                        background: "var(--chakra-colors-brand-500)",
+                        transform: isActive(link.href) ? "scaleX(1)" : "scaleX(0)",
                         transformOrigin: "left center",
                         transition: "transform 0.25s ease",
                       },
@@ -352,12 +257,8 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             ))}
           </HStack>
 
-          {/* Right actions */}
-          <HStack
-            spacing={2}
-            display={{ base: "none", xl: "flex" }}
-            flexShrink={0}
-          >
+          {/* Right: dark-mode toggle + CTA */}
+          <HStack spacing={2} display={{ base: "none", xl: "flex" }} flexShrink={0}>
             <ColorModeToggle />
             <Button
               variant="ghost_light"
@@ -374,7 +275,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
           <HStack spacing={2} display={{ base: "flex", xl: "none" }}>
             <ColorModeToggle />
             <IconButton
-              aria-label={isOpen ? "Close" : "Menu"}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
               icon={isOpen ? <XIcon /> : <HamburgerIcon />}
               variant="ghost"
               size="sm"
@@ -393,9 +294,9 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
           bg={useColorModeValue("rgba(0,0,0,0.4)", "rgba(8,12,20,0.65)")}
         />
         <DrawerContent
-          bg={useColorModeValue("white", "#0F1929")}
+          bg={useColorModeValue("white", "#0b2447")}
           borderLeft="1px solid"
-          borderColor={useColorModeValue("#E2E8F0", "#1E2E4A")}
+          borderColor={useColorModeValue("#E2E8F0", "#1a3a6b")}
         >
           <DrawerBody p={0}>
             <Box pt="82px" pb={8} px={6}>
@@ -415,7 +316,6 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                       fontWeight="600"
                       letterSpacing="0.08em"
                       textTransform="uppercase"
-                      whiteSpace="nowrap"
                       color={
                         isActive(link.href)
                           ? "brand.500"
@@ -432,11 +332,8 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                       }}
                     >
                       {link.label}
-                      <Text as="span" opacity={0.3} fontSize="xs">
-                        →
-                      </Text>
+                      <Text as="span" opacity={0.3} fontSize="xs">→</Text>
                     </ChakraLink>
-                    {/* Show services sub-items in mobile drawer */}
                     {link.hasDropdown && (
                       <Box pl={6} pr={4} pb={2}>
                         {SERVICES_DROPDOWN.map((service) => (
@@ -450,10 +347,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                             px={3}
                             fontSize="xs"
                             color={useColorModeValue("#4B5563", "#8899AA")}
-                            _hover={{
-                              color: "brand.500",
-                              bg: "rgba(242,101,34,0.04)",
-                            }}
+                            _hover={{ color: "brand.500", bg: "rgba(242,101,34,0.04)" }}
                             borderRadius="md"
                           >
                             {service.label}
@@ -464,31 +358,22 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                   </Box>
                 ))}
               </VStack>
-              <Box
-                mt={6}
-                p={4}
-                border="1px solid"
-                borderColor={useColorModeValue("#E2E8F0", "#1E2E4A")}
-              >
-                <VStack spacing={2}>
-                  <Button
-                    variant="gold"
-                    w="full"
-                    size="sm"
-                    onClick={() => {
-                      onClose();
-                      onOpenConsultation();
-                    }}
-                  >
-                    Book Consultation
-                  </Button>
-                </VStack>
+              <Box mt={6} p={4} border="1px solid" borderColor={useColorModeValue("#E2E8F0", "#1E2E4A")}>
+                <Button
+                  variant="gold"
+                  w="full"
+                  size="sm"
+                  onClick={() => { onClose(); onOpenConsultation(); }}
+                >
+                  Book Consultation
+                </Button>
               </Box>
             </Box>
           </DrawerBody>
         </DrawerContent>
       </Drawer>
-      <Box h="70px" />
+
+      <Box h="68px" />
     </>
   );
 }

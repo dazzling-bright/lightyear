@@ -1,4 +1,5 @@
 import { Box, Grid, GridItem, Text, VStack } from "@chakra-ui/react";
+import GridPattern from "./GridPattern";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
@@ -84,21 +85,21 @@ function PillarCard({
       h="full"
     >
       <Box
-        p={8}
+        p={6}
         h="full"
         border="1px solid"
         borderColor="stellar.border"
         bg="stellar.card"
         position="relative"
         overflow="hidden"
-        transition="all 0.35s ease"
+        transition="all 0.15s ease"
         role="group"
         display="flex"
         flexDirection="column"
         _hover={{
-          borderColor: "brand.600",
-          transform: "translateY(-6px)",
-          boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
+          borderColor: "rgba(200,150,62,0.4)",
+          transform: "translateY(-2px)",
+          boxShadow: "0 8px 28px rgba(0,0,0,0.3)",
         }}
       >
         {/* Corner accent */}
@@ -154,31 +155,19 @@ function PillarCard({
           {/* Title */}
           <Text
             fontFamily="heading"
-            fontSize="2xl"
+            fontSize="md"
             fontWeight="700"
             color="stellar.text"
-            mb={4}
+            mb={3}
             letterSpacing="-0.01em"
           >
             {title}
           </Text>
 
-          {/* Body - this will push to fill remaining space */}
-          <Text fontSize="sm" color="stellar.muted" lineHeight="1.9" flex={1}>
+          {/* Body */}
+          <Text fontSize="xs" color="stellar.muted" lineHeight="1.8" flex={1}>
             {body}
           </Text>
-
-          {/* Bottom gold accent - now properly positioned */}
-          <Box
-            position="absolute"
-            bottom={0}
-            left={0}
-            h="2px"
-            w="0"
-            bgGradient="linear(to-r, brand.600, brand.400)"
-            transition="width 0.4s ease"
-            sx={{ "[role=group]:hover &": { width: "100%" } }}
-          />
         </VStack>
       </Box>
     </MotionBox>
@@ -189,14 +178,15 @@ export default function FoundationSection() {
   const headRef = useRef(null);
   const headInView = useInView(headRef, { once: true });
   return (
-    <Box as="section" py={{ base: 20, md: 28 }} bg="stellar.surface">
-      <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }}>
+    <Box as="section" py={{ base: 10, md: 14 }} bg="stellar.surface" position="relative" overflow="hidden">
+      <GridPattern />
+      <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }} position="relative" zIndex={1}>
         <MotionBox
           ref={headRef}
           initial={{ opacity: 0, y: 30 }}
           animate={headInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          mb={16}
+          mb={8}
         >
           <Box display="flex" alignItems="center" gap={4} mb={4}>
             <Box h="1px" w="40px" bg="brand.500" />
@@ -214,10 +204,10 @@ export default function FoundationSection() {
             as="h2"
             fontFamily="heading"
             fontWeight="800"
-            fontSize={{ base: "3xl", md: "5xl" }}
+            fontSize={{ base: "xl", md: "2xl", lg: "3xl" }}
             color="stellar.text"
             maxW="560px"
-            lineHeight="1.15"
+            lineHeight="1.2"
           >
             Built on a Bedrock of{" "}
             <Box as="span" color="brand.400">

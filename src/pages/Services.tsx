@@ -22,6 +22,7 @@ import {
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import GridPattern from "../components/GridPattern";
 
 const MotionBox = motion(Box);
 
@@ -517,8 +518,8 @@ export default function ServicesPage() {
   return (
     <>
       <Box
-        py={{ base: 24, md: 32 }}
-        bg="stellar.bg"
+        py={{ base: 14, md: 20 }}
+        bg="#0b2447"
         position="relative"
         overflow="hidden"
         borderBottom="1px solid"
@@ -535,17 +536,9 @@ export default function ServicesPage() {
         <Box
           position="absolute"
           inset={0}
-          bgGradient="linear(to-b, rgba(8,12,20,0.97), rgba(8,12,20,0.85))"
+          bgGradient="linear(to-b, rgba(6,24,51,0.96), rgba(11,36,71,0.84))"
         />
-        <Box
-          position="absolute"
-          bottom={0}
-          left={0}
-          right={0}
-          h="1px"
-          bgGradient="linear(to-r, transparent, brand.500, transparent)"
-          opacity={0.5}
-        />
+        <GridPattern opacity={0.016} />
         <Box
           maxW="1280px"
           mx="auto"
@@ -569,9 +562,9 @@ export default function ServicesPage() {
             as="h1"
             fontFamily="heading"
             fontWeight="900"
-            fontSize={{ base: "4xl", md: "6xl" }}
+            fontSize={{ base: "2xl", md: "4xl" }}
             color="white"
-            lineHeight="1.1"
+            lineHeight="1.15"
             maxW="700px"
           >
             Our{" "}
@@ -592,30 +585,31 @@ export default function ServicesPage() {
         </Box>
       </Box>
 
-      <Box as="section" py={{ base: 20, md: 28 }} bg="stellar.bg">
-        <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }}>
+      <Box as="section" py={{ base: 10, md: 14 }} bg="stellar.bg" position="relative" overflow="hidden">
+        <GridPattern />
+        <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }} position="relative" zIndex={1}>
           <MotionBox
             ref={headRef}
             initial={{ opacity: 0, y: 30 }}
             animate={headInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            mb={14}
+            mb={7}
           >
             <Box h="1px" w="40px" bg="brand.500" mb={5} />
             <Text
               as="h2"
               fontFamily="heading"
               fontWeight="800"
-              fontSize={{ base: "3xl", md: "5xl" }}
+              fontSize={{ base: "xl", md: "2xl", lg: "3xl" }}
               color="stellar.text"
-              lineHeight="1.1"
+              lineHeight="1.2"
             >
               Comprehensive{" "}
               <Box as="span" color="brand.400">
                 Capabilities
               </Box>
             </Text>
-            <Text fontSize="md" color="stellar.muted" mt={4} maxW="600px">
+            <Text fontSize="sm" color="stellar.muted" mt={3} maxW="600px">
               Click any service to learn more about how we can help bring your
               project to life.
             </Text>

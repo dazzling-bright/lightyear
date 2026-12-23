@@ -4,7 +4,6 @@ import {
   GridItem,
   Text,
   VStack,
-  HStack,
   List,
   ListItem,
   Drawer,
@@ -17,33 +16,21 @@ import {
   useDisclosure,
   Button,
 } from "@chakra-ui/react";
+import GridPattern from "./GridPattern";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { FiX, FiCheck } from "react-icons/fi";
 import {
-  FiBarChart2,
-  FiTrendingUp,
-  FiSearch,
-  FiHardDrive,
-  FiZap,
-  FiMap,
-  FiTool,
-  FiUsers,
-  FiX,
-  FiCheck,
-} from "react-icons/fi";
-import {
-  GiArchiveResearch,
-  GiPencilRuler,
-  GiFamilyHouse,
-  GiCrane,
-  
-  GiBrickWall,
-  
-  GiPylon,
-  GiBridge,
-} from "react-icons/gi";
-import { FaBuilding } from "react-icons/fa";
+  TbClipboardList,
+  TbChartBar,
+  TbSearch,
+  TbBuildingBridge,
+  TbBolt,
+  TbRoad,
+  TbRuler2,
+  TbEye,
+} from "react-icons/tb";
 
 const MotionBox = motion(Box);
 
@@ -66,7 +53,7 @@ const SERVICES = [
       "Timeline & Milestone Definition",
       "Risk Identification Matrix",
     ],
-    icon: <GiArchiveResearch size={32} />,
+    icon: <TbClipboardList size={32} />,
   },
   {
     id: "feasibility-study",
@@ -81,7 +68,7 @@ const SERVICES = [
       "Risk Assessment & Mitigation",
       "Investment Viability Reports",
     ],
-    icon: <FiBarChart2 size={32} />,
+    icon: <TbChartBar size={32} />,
   },
   {
     id: "design-review",
@@ -96,7 +83,7 @@ const SERVICES = [
       "Value Engineering",
       "Clash Detection",
     ],
-    icon: <FiSearch size={32} />,
+    icon: <TbSearch size={32} />,
   },
   {
     id: "structural-engineering",
@@ -111,7 +98,7 @@ const SERVICES = [
       "Load Calculations",
       "Connection Specifications",
     ],
-    icon: <GiPylon size={32} />,
+    icon: <TbBuildingBridge size={32} />,
   },
   {
     id: "mechanical-electrical",
@@ -126,7 +113,7 @@ const SERVICES = [
       "Plumbing Systems",
       "Fire Protection",
     ],
-    icon: <FiZap size={32} />,
+    icon: <TbBolt size={32} />,
   },
   {
     id: "civil-engineering",
@@ -141,7 +128,7 @@ const SERVICES = [
       "Utility Infrastructure",
       "Roadway Design",
     ],
-    icon: <GiBridge size={32} />,
+    icon: <TbRoad size={32} />,
   },
   {
     id: "working-drawing",
@@ -156,7 +143,7 @@ const SERVICES = [
       "MEP Drawings",
       "Specifications",
     ],
-    icon: <FaBuilding size={32} />,
+    icon: <TbRuler2 size={32} />,
   },
   {
     id: "supervision",
@@ -171,7 +158,7 @@ const SERVICES = [
       "Material Verification",
       "Safety Audits",
     ],
-    icon: <GiCrane size={32} />,
+    icon: <TbEye size={32} />,
   },
 ];
 
@@ -199,7 +186,7 @@ function ServiceCard({
       onClick={() => onServiceClick(service)}
     >
       <Box
-        p={6}
+        p={5}
         h="full"
         bg="stellar.card"
         border="1px solid"
@@ -209,11 +196,11 @@ function ServiceCard({
         display="flex"
         flexDir="column"
         role="group"
-        transition="all 0.35s"
+        transition="all 0.15s ease"
         _hover={{
           borderColor: "rgba(200,150,62,0.4)",
-          transform: "translateY(-6px)",
-          boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
+          transform: "translateY(-2px)",
+          boxShadow: "0 8px 28px rgba(0,0,0,0.35)",
         }}
       >
         <Text
@@ -221,7 +208,7 @@ function ServiceCard({
           top={3}
           right={4}
           fontFamily="mono"
-          fontSize="2xl"
+          fontSize="lg"
           fontWeight="900"
           color="stellar.border"
           lineHeight="1"
@@ -229,26 +216,27 @@ function ServiceCard({
           {String(index + 1).padStart(2, "0")}
         </Text>
 
-        <Box color="brand.500" mb={3}>
+        <Box color="brand.500" mb={3} sx={{ "& svg": { width: "24px", height: "24px" } }}>
           {service.icon}
         </Box>
 
         <Text
           fontFamily="heading"
-          fontSize="lg"
+          fontSize="sm"
           fontWeight="700"
           color="stellar.text"
-          mb={3}
+          mb={2}
           letterSpacing="-0.01em"
+          lineHeight="1.3"
         >
           {service.title}
         </Text>
 
         <Text
-          fontSize="sm"
+          fontSize="xs"
           color="stellar.muted"
           lineHeight="1.7"
-          mb={4}
+          mb={3}
           flex={1}
         >
           {service.shortDesc}
@@ -408,14 +396,15 @@ export default function ServicesSection() {
 
   return (
     <>
-      <Box as="section" py={{ base: 20, md: 28 }} bg="stellar.bg">
-        <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }}>
+      <Box as="section" py={{ base: 10, md: 14 }} bg="stellar.bg" position="relative" overflow="hidden">
+        <GridPattern />
+        <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }} position="relative" zIndex={1}>
           <MotionBox
             ref={headRef}
             initial={{ opacity: 0, y: 30 }}
             animate={headInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            mb={16}
+            mb={8}
           >
             <Box>
               <Box display="flex" alignItems="center" gap={4} mb={4}>
@@ -434,10 +423,10 @@ export default function ServicesSection() {
                 as="h2"
                 fontFamily="heading"
                 fontWeight="800"
-                fontSize={{ base: "3xl", md: "5xl" }}
+                fontSize={{ base: "2xl", md: "3xl" }}
                 color="stellar.text"
                 lineHeight="1.2"
-                mb={6}
+                mb={3}
               >
                 Comprehensive{" "}
                 <Box as="span" color="brand.400">
@@ -448,7 +437,7 @@ export default function ServicesSection() {
                 fontSize="sm"
                 color="stellar.muted"
                 maxW="500px"
-                lineHeight="1.8"
+                lineHeight="1.7"
               >
                 End-to-end engineering and construction solutions tailored to
                 your project requirements

@@ -24,27 +24,27 @@ const colors = {
 // ALL surface/text/bg colors are semantic tokens.
 const semanticTokens = {
   colors: {
-    "stellar.bg": { default: "#F7F8FA", _dark: "#080C14" },
-    "stellar.surface": { default: "#FFFFFF", _dark: "#0F1929" },
-    "stellar.card": { default: "#F8FAFC", _dark: "#141F33" },
-    "stellar.border": { default: "#E2E8F0", _dark: "#1E2E4A" },
-    "stellar.muted": { default: "#64748B", _dark: "#8899AA" },
+    "stellar.bg": { default: "#F7F8FA", _dark: "#061833" },
+    "stellar.surface": { default: "#FFFFFF", _dark: "#0b2447" },
+    "stellar.card": { default: "#F8FAFC", _dark: "#0d2d58" },
+    "stellar.border": { default: "#E2E8F0", _dark: "#1a3a6b" },
+    "stellar.muted": { default: "#64748B", _dark: "#7a9ec0" },
     "stellar.text": { default: "#111827", _dark: "#EEF2F7" },
     "stellar.light": { default: "#374151", _dark: "#C8D6E8" },
-    "page-bg": { default: "#F7F8FA", _dark: "#080C14" },
-    "surface-bg": { default: "#FFFFFF", _dark: "#0F1929" },
-    "card-bg": { default: "#F8FAFC", _dark: "#141F33" },
-    "border-color": { default: "#E2E8F0", _dark: "#1E2E4A" },
+    "page-bg": { default: "#F7F8FA", _dark: "#061833" },
+    "surface-bg": { default: "#FFFFFF", _dark: "#0b2447" },
+    "card-bg": { default: "#F8FAFC", _dark: "#0d2d58" },
+    "border-color": { default: "#E2E8F0", _dark: "#1a3a6b" },
     "text-primary": { default: "#111827", _dark: "#EEF2F7" },
-    "text-muted": { default: "#64748B", _dark: "#8899AA" },
+    "text-muted": { default: "#64748B", _dark: "#7a9ec0" },
     "text-light": { default: "#374151", _dark: "#C8D6E8" },
-    "input-bg": { default: "#F1F5F9", _dark: "#0D1726" },
+    "input-bg": { default: "#F1F5F9", _dark: "#0b2447" },
   },
 };
 
 const fonts = {
-  heading: `'Playfair Display', Georgia, serif`,
-  body: `'DM Sans', system-ui, sans-serif`,
+  heading: `'Kumbh Sans', system-ui, sans-serif`,
+  body: `'Kumbh Sans', system-ui, sans-serif`,
   mono: `'Space Mono', monospace`,
 };
 

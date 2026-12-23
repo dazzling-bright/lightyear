@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {
   Box, Grid, Text, VStack, HStack, Button, Input,
   Select, Tabs, TabList, Tab, TabPanels, TabPanel,
-  Flex, FormControl, FormLabel, Divider,
+  FormControl, FormLabel,
   useColorModeValue,
 } from '@chakra-ui/react'
 
@@ -28,8 +28,7 @@ function ResultCard({ title, rows, notes }: { title: string; rows: ResultRow[]; 
   const bg   = useColorModeValue('gray.50', 'stellar.bg')
   const bdC  = useColorModeValue('gray.200', 'stellar.border')
   return (
-    <Box mt={5} border="1px solid" borderColor="brand.700" bg="rgba(200,150,62,0.04)">
-      <Box h="2px" bgGradient="linear(to-r, brand.700, brand.400)" />
+    <Box mt={4} border="1px solid" borderColor="stellar.border" bg="stellar.card">
       <Box p={5}>
         <Text fontFamily="mono" fontSize="xs" color="brand.500" letterSpacing="0.2em"
           textTransform="uppercase" mb={4}>{title}</Text>
@@ -223,7 +222,6 @@ function RebarBBS() {
     setBars(b => b.map((r, ri) => ri === i ? { ...r, [k]: v } : r))
 
   const DENSITY = 7850  // kg/m³
-  const iS2 = useInputStyles()
 
   const calculate = () => {
     const rows: ResultRow[] = []

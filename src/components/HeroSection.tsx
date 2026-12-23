@@ -1,14 +1,4 @@
-import { useEffect, useRef } from "react";
-import {
-  Box,
-  Flex,
-  Text,
-  Button,
-  Grid,
-  GridItem,
-  VStack,
-  HStack,
-} from "@chakra-ui/react";
+import { Box, Flex, Text, Button, Grid, GridItem, HStack } from "@chakra-ui/react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
@@ -17,68 +7,21 @@ const MotionText = motion(Text);
 const MotionFlex = motion(Flex);
 
 const STATS = [
-  { value: "18+", label: "Years Excellence", sub: "Industry Leadership" },
-  { value: "40+", label: "Projects Completed", sub: "Across 12 Countries" },
-  { value: "10+", label: "Expert Engineers", sub: "COREN Certified" },
-  { value: "4+", label: "Industry Awards", sub: "Quality Recognition" },
+  { value: "Est. 2006", label: "In Practice", sub: "Abuja, Nigeria" },
+  { value: "COREN", label: "Registered", sub: "Licensed Practice" },
+  { value: "Full-Scope", label: "Services", sub: "Design to Supervision" },
+  { value: "Civil & Structural", label: "Engineering", sub: "Core Expertise" },
 ];
 
-function StarfieldCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const setSize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
-    setSize();
-    window.addEventListener("resize", setSize);
-    const stars = Array.from({ length: 160 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.2 + 0.2,
-      o: Math.random() * 0.6 + 0.2,
-      v: Math.random() * 0.4 + 0.1,
-    }));
-    let raf: number,
-      tick = 0;
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      tick++;
-      stars.forEach((s) => {
-        const pulse = 0.5 + 0.5 * Math.sin(tick * s.v * 0.05);
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(200,150,62,${s.o * pulse * 0.45})`;
-        ctx.fill();
-        if (s.r > 1) {
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r * 0.4, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(240,235,220,${s.o * pulse})`;
-          ctx.fill();
-        }
-      });
-      raf = requestAnimationFrame(draw);
-    };
-    draw();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", setSize);
-    };
-  }, []);
+function GridPattern() {
   return (
-    <canvas
-      ref={canvasRef}
-      style={{
-        position: "absolute",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        pointerEvents: "none",
-      }}
+    <Box
+      position="absolute"
+      inset={0}
+      opacity={0.025}
+      backgroundImage="linear-gradient(rgba(200,150,62,1) 1px, transparent 1px), linear-gradient(90deg, rgba(200,150,62,1) 1px, transparent 1px)"
+      backgroundSize="60px 60px"
+      pointerEvents="none"
     />
   );
 }
@@ -96,51 +39,41 @@ export default function HeroSection({ onOpenConsultation }: Props) {
       display="flex"
       alignItems="center"
       overflow="hidden"
-      // Hero ALWAYS has a dark background — in both light and dark mode
-      // This ensures text is always legible on the dark hero
-      bg="#080C14"
+      bg="#0b2447"
+      mt="-68px"
     >
-      {/* Background image */}
+      {/* Background construction image */}
       <Box
         position="absolute"
         inset={0}
         bgImage="url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070')"
         bgSize="cover"
         bgPos="center"
-        opacity={0.1}
+        opacity={0.07}
       />
-      {/* Dark gradient overlay — always dark, regardless of app color mode */}
       <Box
         position="absolute"
         inset={0}
-        bgGradient="linear(160deg, rgba(8,12,20,0.97) 40%, rgba(15,25,41,0.88) 70%, rgba(20,15,5,0.92) 100%)"
+        bgGradient="linear(160deg, rgba(6,24,51,0.96) 40%, rgba(11,36,71,0.84) 70%, rgba(6,24,51,0.95) 100%)"
       />
-      {/* Grid texture */}
-      <Box
-        position="absolute"
-        inset={0}
-        opacity={0.03}
-        backgroundImage="linear-gradient(rgba(200,150,62,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(200,150,62,0.8) 1px, transparent 1px)"
-        backgroundSize="60px 60px"
-        pointerEvents="none"
-      />
-      <StarfieldCanvas />
+      <GridPattern />
 
       <Box
         maxW="1280px"
         mx="auto"
         px={{ base: 5, md: 8 }}
-        py={{ base: 10, md: 20 }}
+        pt={{ base: "108px", md: "140px" }}
+        pb={{ base: 12, md: 20 }}
         position="relative"
         zIndex={1}
         w="full"
       >
-        {/* Badge */}
+        {/* Label */}
         <MotionBox
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          mb={8}
+          mb={5}
         >
           <HStack
             display="inline-flex"
@@ -148,24 +81,22 @@ export default function HeroSection({ onOpenConsultation }: Props) {
             px={5}
             py={2}
             border="1px solid"
-            borderColor="rgba(200,150,62,0.4)"
-            bg="rgba(200,150,62,0.06)"
-            backdropFilter="blur(10px)"
+            borderColor="rgba(200,150,62,0.35)"
+            bg="rgba(200,150,62,0.07)"
           >
             <Box
               w={2}
               h={2}
               bg="brand.400"
               borderRadius="50%"
-              animation="pulse 2s infinite"
               sx={{
+                animation: "pulse 2s infinite",
                 "@keyframes pulse": {
                   "0%,100%": { opacity: 1, transform: "scale(1)" },
                   "50%": { opacity: 0.5, transform: "scale(0.8)" },
                 },
               }}
             />
-            {/* Hard white text — hero is always dark */}
             <Text
               fontFamily="mono"
               fontSize="xs"
@@ -173,62 +104,59 @@ export default function HeroSection({ onOpenConsultation }: Props) {
               letterSpacing="0.15em"
               textTransform="uppercase"
             >
-              Award-Winning Engineering Since 2006
+              Engineering Consultancy · Abuja, Nigeria
             </Text>
           </HStack>
         </MotionBox>
-      
 
-        {/* Heading — always white on dark hero */}
+        {/* Heading */}
         <MotionBox
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          mb={6}
+          mb={4}
         >
           <Text
             as="h1"
             fontFamily="heading"
             fontWeight="900"
-            fontSize={{ base: "4xl", md: "6xl", lg: "7xl" }}
-            lineHeight={{ base: "1.1", md: "1.05" }}
-
+            fontSize={{ base: "3xl", md: "4xl", lg: "5xl" }}
+            lineHeight={{ base: "1.15", md: "1.1" }}
             color="#EEF2F7"
-            maxW="700px"
+            maxW="720px"
           >
-            Building The Future{" "}
+            Construction, Design{" "}
             <Box as="span" position="relative" display="inline-block">
               <Box as="span" color="#E8B84B">
-                With Precision
+                & Engineering
               </Box>
               <Box
                 position="absolute"
-                bottom="-4px"
+                bottom="-3px"
                 left={0}
                 right={0}
-                h="3px"
+                h="2px"
                 bgGradient="linear(to-r, brand.700, brand.400, transparent)"
-                borderRadius="2px"
               />
-            </Box>
+            </Box>{" "}
+            Consultancy
           </Text>
         </MotionBox>
 
-        {/* Subheading — high contrast on dark hero */}
+        {/* Subtext */}
         <MotionText
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25 }}
-          fontSize={{ base: "md", md: "xl" }}
-          // Slightly off-white for secondary — still very readable on dark
+          fontSize={{ base: "sm", md: "lg" }}
           color="#C8D6E8"
-          maxW="600px"
-          lineHeight="1.8"
-          mb={10}
+          maxW="540px"
+          lineHeight="1.75"
+          mb={8}
         >
-          Comprehensive construction management, innovative design solutions,
-          and engineering excellence delivered through 18+ years of industry
-          leadership.
+          Structural and civil engineering design, construction supervision,
+          and consultancy services. We work with clients to deliver safe,
+          well-documented, and buildable projects.
         </MotionText>
 
         {/* CTAs */}
@@ -236,11 +164,20 @@ export default function HeroSection({ onOpenConsultation }: Props) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          gap={4}
+          gap={3}
           flexWrap="wrap"
-          mb={20}
+          mb={12}
         >
-          <Button variant="gold" size="lg" px={8} onClick={onOpenConsultation}>
+          <Button
+            variant="gold"
+            size="lg"
+            px={8}
+            py={6}
+            onClick={onOpenConsultation}
+            fontSize="sm"
+            fontWeight="700"
+            letterSpacing="0.06em"
+          >
             Book Consultation
           </Button>
           <Button
@@ -248,32 +185,37 @@ export default function HeroSection({ onOpenConsultation }: Props) {
             to="/services"
             size="lg"
             px={8}
-            bg="transparent"
-            // Hard white border/text — always on dark hero
+            py={6}
+            bg="rgba(255,255,255,0.08)"
             color="white"
-            border="1px solid rgba(255,255,255,0.4)"
+            border="1.5px solid rgba(255,255,255,0.55)"
             _hover={{
-              border: "1px solid #C8963E",
+              border: "1.5px solid #E8B84B",
               color: "#E8B84B",
-              bg: "rgba(200,150,62,0.08)",
+              bg: "rgba(200,150,62,0.1)",
             }}
-            transition="all 0.3s"
+            _focus={{
+              outline: "2px solid #E8B84B",
+              outlineOffset: "2px",
+            }}
+            transition="all 0.25s"
             fontFamily="body"
-            fontWeight="600"
-            letterSpacing="0.08em"
+            fontWeight="700"
+            letterSpacing="0.06em"
             textTransform="uppercase"
-            fontSize="xs"
+            fontSize="sm"
             borderRadius="2px"
           >
-            Explore Services →
+            Our Services →
           </Button>
         </MotionFlex>
 
-        {/* Stats */}
+        {/* Stats — equal height via alignItems stretch */}
         <Grid
           templateColumns={{ base: "repeat(2,1fr)", md: "repeat(4,1fr)" }}
           gap={4}
-          maxW="900px"
+          maxW="860px"
+          alignItems="stretch"
         >
           {STATS.map((s, i) => (
             <MotionBox
@@ -281,25 +223,25 @@ export default function HeroSection({ onOpenConsultation }: Props) {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 + i * 0.08 }}
+              h="full"
             >
               <GridItem
                 p={5}
+                h="full"
                 border="1px solid"
-                borderColor="rgba(30,46,74,0.8)"
-                borderTop="2px solid"
-                borderTopColor="brand.700"
-                bg="rgba(15,25,41,0.7)"
+                borderColor="rgba(26,58,107,0.9)"
+                bg="rgba(13,45,88,0.6)"
                 backdropFilter="blur(12px)"
-                transition="all 0.3s"
+                transition="all 0.15s ease"
                 _hover={{
                   borderColor: "brand.700",
-                  transform: "translateY(-4px)",
-                  boxShadow: "0 16px 40px rgba(0,0,0,0.4)",
+                  transform: "translateY(-2px)",
+                  boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
                 }}
               >
                 <Text
                   fontFamily="heading"
-                  fontSize="3xl"
+                  fontSize={{ base: "xl", md: "2xl" }}
                   fontWeight="900"
                   color="#E8B84B"
                   lineHeight="1"
@@ -307,17 +249,16 @@ export default function HeroSection({ onOpenConsultation }: Props) {
                 >
                   {s.value}
                 </Text>
-                {/* Always white text — card is on dark hero */}
                 <Text
                   fontSize="xs"
                   fontWeight="700"
                   color="#EEF2F7"
-                  letterSpacing="0.05em"
+                  letterSpacing="0.04em"
                   mb="2px"
                 >
                   {s.label}
                 </Text>
-                <Text fontSize="xs" color="#8899AA">
+                <Text fontSize="xs" color="#7a9ec0">
                   {s.sub}
                 </Text>
               </GridItem>

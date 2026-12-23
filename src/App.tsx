@@ -4,37 +4,24 @@ import {
   RouterProvider,
   Outlet,
   Navigate,
-  useLocation,
   useOutletContext,
   isRouteErrorResponse,
   useRouteError,
 } from "react-router-dom";
-import {
-  Box,
-  Spinner,
-  Flex,
-  Text,
-  Button,
-  useDisclosure,
-} from "@chakra-ui/react";
-import { useAuth } from "./context/AuthContext";
+import { Box, Spinner, Flex, Text, Button, useDisclosure } from "@chakra-ui/react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import AIChatWidget from "./components/AIChatWidget";
 import ConsultationDrawer from "./components/ConsultationDrawer";
-import ProjectsSection from "./components/ProjectsSection";
+import AIChatWidget from "./components/AIChatWidget";
 
 const Home = lazy(() => import("./pages/Home"));
 const WhoWeAre = lazy(() => import("./pages/WhoWeAre"));
 const Experience = lazy(() => import("./pages/Experience"));
 const ServicesPage = lazy(() => import("./pages/Services"));
+const ProjectsPage = lazy(() => import("./components/ProjectsSection"));
 const Contact = lazy(() => import("./pages/Contact"));
-const LoginPage = lazy(() => import("./pages/Login"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
-const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const CalculatorsPage = lazy(() => import("./pages/Calculators"));
 const EngineerCalculations = lazy(() => import("./pages/EngineerCalculations"));
-const Internship = lazy(() => import("./pages/Internship"));
 
 type LayoutContext = { onOpenConsultation: () => void };
 export const useConsultation = () => useOutletContext<LayoutContext>();
@@ -51,20 +38,8 @@ function ErrorBoundary() {
   const error = useRouteError();
   const is404 = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <Flex
-      minH="60vh"
-      align="center"
-      justify="center"
-      flexDir="column"
-      gap={4}
-      px={8}
-    >
-      <Text
-        fontFamily="heading"
-        fontSize="5xl"
-        fontWeight="900"
-        color="brand.500"
-      >
+    <Flex minH="60vh" align="center" justify="center" flexDir="column" gap={4} px={8}>
+      <Text fontFamily="heading" fontSize="5xl" fontWeight="900" color="brand.500">
         {is404 ? "404" : "Oops"}
       </Text>
       <Text fontSize="lg" color="text-primary" fontWeight="600">
@@ -84,36 +59,17 @@ function ErrorBoundary() {
 
 function RootLayout() {
   const { isOpen, onOpen, onClose } = useDisclosure();
-  const location = useLocation();
-  const hideFooter = location.pathname === "/login";
   return (
     <Box bg="stellar.bg" minH="100vh">
       <Navbar onOpenConsultation={onOpen} />
       <Suspense fallback={<PageLoader />}>
-        <Outlet
-          context={{ onOpenConsultation: onOpen } satisfies LayoutContext}
-        />
+        <Outlet context={{ onOpenConsultation: onOpen } satisfies LayoutContext} />
       </Suspense>
-      {!hideFooter && <Footer />}
+      <Footer />
       <ConsultationDrawer isOpen={isOpen} onClose={onClose} />
       <AIChatWidget />
     </Box>
   );
-}
-
-function ProtectedRoute() {
-  const { user, loading } = useAuth();
-  if (loading) return <PageLoader />;
-  if (!user) return <Navigate to="/login" replace />;
-  return <Outlet />;
-}
-
-function DashboardRoute() {
-  const { profile, loading } = useAuth();
-  if (loading) return <PageLoader />;
-  if (profile?.role === "admin" || profile?.role === "engineer")
-    return <AdminDashboard />;
-  return <Dashboard />;
 }
 
 function HomeWrapper() {
@@ -126,60 +82,14 @@ const router = createBrowserRouter([
     element: <RootLayout />,
     errorElement: <ErrorBoundary />,
     children: [
-      // Public
       { path: "/", element: <HomeWrapper />, errorElement: <ErrorBoundary /> },
-      {
-        path: "/who-we-are",
-        element: <WhoWeAre />,
-        errorElement: <ErrorBoundary />,
-      },
-      {
-        path: "/experience",
-        element: <Experience />,
-        errorElement: <ErrorBoundary />,
-      },
-      {
-        path: "/services",
-        element: <ServicesPage />,
-        errorElement: <ErrorBoundary />,
-      },
-      {
-        path: "/project-studies",
-        element: <ProjectsSection />,
-        errorElement: <ErrorBoundary />,
-      },
-      {
-        path: "/contact",
-        element: <Contact />,
-        errorElement: <ErrorBoundary />,
-      },
-      {
-        path: "/login",
-        element: <LoginPage />,
-        errorElement: <ErrorBoundary />,
-      },
-      {
-        path: "/internship",
-        element: <Internship />,
-        errorElement: <ErrorBoundary />,
-      },
-      // Calculators — PUBLIC
-      {
-        path: "/calculators",
-        element: <CalculatorsPage />,
-        errorElement: <ErrorBoundary />,
-      },
-      {
-        path: "/engineer-calculators",
-        element: <EngineerCalculations />,
-        errorElement: <ErrorBoundary />,
-      },
-      // Protected
-      {
-        element: <ProtectedRoute />,
-        errorElement: <ErrorBoundary />,
-        children: [{ path: "/dashboard", element: <DashboardRoute /> }],
-      },
+      { path: "/who-we-are", element: <WhoWeAre />, errorElement: <ErrorBoundary /> },
+      { path: "/experience", element: <Experience />, errorElement: <ErrorBoundary /> },
+      { path: "/services", element: <ServicesPage />, errorElement: <ErrorBoundary /> },
+      { path: "/projects", element: <ProjectsPage />, errorElement: <ErrorBoundary /> },
+      { path: "/contact", element: <Contact />, errorElement: <ErrorBoundary /> },
+      { path: "/calculators", element: <CalculatorsPage />, errorElement: <ErrorBoundary /> },
+      { path: "/engineer-calculators", element: <EngineerCalculations />, errorElement: <ErrorBoundary /> },
       { path: "*", element: <Navigate to="/" replace /> },
     ],
   },

@@ -1,6 +1,7 @@
-import { Box, Grid, GridItem, Text, VStack, HStack } from '@chakra-ui/react'
+import { Box, Grid, Text, VStack, HStack } from '@chakra-ui/react'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
+import GridPattern from '../components/GridPattern'
 
 const MotionBox = motion(Box)
 
@@ -33,8 +34,8 @@ export default function Experience() {
     <>
       {/* Hero */}
       <Box
-        py={{ base: 24, md: 32 }}
-        bg="stellar.bg"
+        py={{ base: 14, md: 20 }}
+        bg="#0b2447"
         position="relative"
         overflow="hidden"
         borderBottom="1px solid"
@@ -51,17 +52,9 @@ export default function Experience() {
         <Box
           position="absolute"
           inset={0}
-          bgGradient="linear(to-b, rgba(8,12,20,0.97), rgba(8,12,20,0.85))"
+          bgGradient="linear(to-b, rgba(6,24,51,0.96), rgba(11,36,71,0.84))"
         />
-        <Box
-          position="absolute"
-          bottom={0}
-          left={0}
-          right={0}
-          h="1px"
-          bgGradient="linear(to-r, transparent, brand.500, transparent)"
-          opacity={0.5}
-        />
+        <GridPattern opacity={0.016} />
         <Box
           maxW="1280px"
           mx="auto"
@@ -85,9 +78,9 @@ export default function Experience() {
             as="h1"
             fontFamily="heading"
             fontWeight="900"
-            fontSize={{ base: "4xl", md: "6xl" }}
+            fontSize={{ base: "2xl", md: "4xl" }}
             color="brand.50"
-            lineHeight="1.1"
+            lineHeight="1.15"
             maxW="700px"
           >
             18+ Years of{" "}
@@ -109,23 +102,24 @@ export default function Experience() {
       </Box>
 
       {/* Timeline */}
-      <Box as="section" py={{ base: 20, md: 28 }} bg="stellar.surface">
-        <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }}>
+      <Box as="section" py={{ base: 10, md: 14 }} bg="stellar.surface" position="relative" overflow="hidden">
+        <GridPattern />
+        <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }} position="relative" zIndex={1}>
           <MotionBox
             ref={headRef}
             initial={{ opacity: 0, y: 30 }}
             animate={headInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
-            mb={16}
+            mb={8}
           >
             <Box h="1px" w="40px" bg="brand.500" mb={5} />
             <Text
               as="h2"
               fontFamily="heading"
               fontWeight="800"
-              fontSize={{ base: "3xl", md: "5xl" }}
+              fontSize={{ base: "xl", md: "2xl", lg: "3xl" }}
               color="stellar.text"
-              lineHeight="1.1"
+              lineHeight="1.2"
             >
               Our{" "}
               <Box as="span" color="brand.400">
@@ -136,17 +130,6 @@ export default function Experience() {
 
           {/* Timeline list */}
           <Box ref={timelineRef} position="relative" maxW="860px">
-            {/* Vertical line */}
-            <Box
-              position="absolute"
-              left={{ base: "18px", md: "80px" }}
-              top={0}
-              bottom={0}
-              w="1px"
-              bgGradient="linear(to-b, brand.600, transparent)"
-              opacity={0.4}
-            />
-
             <VStack align="stretch" spacing={0}>
               {MILESTONES.map((m, i) => (
                 <MotionBox
@@ -177,6 +160,7 @@ export default function Experience() {
                       >
                         {m.year}
                       </Text>
+                      <Box h="1px" bg="brand.700" mt={1} opacity={0.6} />
                     </Box>
 
                     {/* Dot */}
@@ -229,8 +213,9 @@ export default function Experience() {
       </Box>
 
       {/* Sectors */}
-      <Box as="section" py={{ base: 20, md: 28 }} bg="stellar.bg">
-        <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }}>
+      <Box as="section" py={{ base: 10, md: 14 }} bg="stellar.bg" position="relative" overflow="hidden">
+        <GridPattern />
+        <Box maxW="1280px" mx="auto" px={{ base: 5, md: 8 }} position="relative" zIndex={1}>
           <MotionBox
             ref={sectorsRef}
             initial={{ opacity: 0, y: 30 }}
@@ -248,9 +233,9 @@ export default function Experience() {
                   as="h2"
                   fontFamily="heading"
                   fontWeight="800"
-                  fontSize={{ base: "3xl", md: "4xl" }}
+                  fontSize={{ base: "xl", md: "2xl", lg: "3xl" }}
                   color="stellar.text"
-                  lineHeight="1.15"
+                  lineHeight="1.2"
                   mb={6}
                 >
                   Sectors of{" "}
@@ -282,13 +267,12 @@ export default function Experience() {
                       border="1px solid"
                       borderColor="stellar.border"
                       bg="stellar.card"
-                      borderTop="3px solid"
-                      borderTopColor={s.color}
                       role="group"
-                      transition="all 0.3s"
+                      transition="all 0.2s ease"
                       _hover={{
-                        transform: "translateY(-4px)",
-                        boxShadow: "0 20px 50px rgba(0,0,0,0.4)",
+                        borderColor: "brand.700",
+                        transform: "translateY(-2px)",
+                        boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
                       }}
                     >
                       <Text

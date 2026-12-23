@@ -2,7 +2,6 @@ import HeroSection from '../components/HeroSection'
 import FoundationSection from '../components/FoundationSection'
 import ServicesSection from '../components/ServicesSection'
 import ProjectsSection from '../components/ProjectsSection'
-import TestimonialsSection from '../components/TestimonialsSection'
 import CtaSection from '../components/CtaSection'
 
 interface HomeProps {
@@ -16,7 +15,6 @@ export default function Home({ onOpenConsultation }: HomeProps) {
       <FoundationSection />
       <ServicesSection />
       <ProjectsSection />
-      <TestimonialsSection />
       <CtaSection onOpenConsultation={onOpenConsultation} />
     </>
   )
